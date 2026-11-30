@@ -90,3 +90,54 @@ print("Average percentage for cleaned estimates for 18-64 in the month of august
 print("Average percentage for cleaned estimated for 18-64 in the month of October", df_age_selected_month_2['coverage_cleaned'].mean())
 
 #Find the counties with reported estimates in both months. Recalculate the monthly means using those counties and compare the two August-to-October changes in percentage points.
+
+df_3 = df
+df_3['coverage_cleaned'] = df_3['coverage_raw']
+df_3['coverage_cleaned']= df_3['coverage_cleaned'].str.replace('%',"", regex = False)
+df_3['coverage_cleaned'] = df_3['coverage_cleaned'].str.replace('NR †', "", regex = False)
+df_3['coverage_cleaned'] = pd.to_numeric(df_3['coverage_cleaned'], errors = 'coerce')
+
+reported = df_3.dropna(subset = ['coverage_cleaned'])
+months_per_county = reported.groupby('county')['month'].nunique()
+
+matched_counties = months_per_county[months_per_county.eq(2)].index
+print(type(matched_counties))
+
+matched = reported.loc[reported['county'].isin(matched_counties)]
+print(matched)
+matched_means = matched.groupby('month')['coverage_cleaned'].mean()
+print(matched_means)
+
+
+
+### computer solution
+
+mask = df["vaccine"].eq("seasonal") & df["age_group"].eq("18-64")
+seasonal = df.loc[mask].copy()
+
+cleaned = (
+    seasonal["coverage_raw"]
+    .str.replace("%", "", regex=False)
+    .str.replace("†", "", regex=False)
+    .str.strip()
+)
+seasonal["coverage_pct"] = pd.to_numeric(cleaned, errors="coerce")
+
+monthly = seasonal.groupby("month")["coverage_pct"].agg(
+    total_rows="size",
+    reported="count",
+    mean_pct="mean",
+)
+
+reported = seasonal.dropna(subset=["coverage_pct"])
+months_per_county = reported.groupby("county")["month"].nunique()
+matched_counties = months_per_county[months_per_county.eq(2)].index
+
+matched = reported.loc[reported["county"].isin(matched_counties)]
+matched_means = matched.groupby("month")["coverage_pct"].mean()
+
+print(monthly)
+print("Matched counties:", matched_counties.tolist())
+print("Matched means:", matched_means.to_dict())
+print("All reported change:", monthly.loc[10, "mean_pct"] - monthly.loc[8, "mean_pct"])
+print("Matched change:", matched_means.loc[10] - matched_means.loc[8])
