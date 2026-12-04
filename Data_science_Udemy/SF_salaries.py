@@ -6,10 +6,20 @@ path = "/Users/charlesmullins/Documents/Documents - Charles’s MacBook Air/2026
 
 sal = pd.read_csv(f"{path}/Salaries.csv")
 
-print(sal.head())
+# print(sal.head())
 
 sal.info()
 
-print(sal['BasePay'].mean())
+# print(sal['BasePay'].mean())
 
-print(sal['OvertimePay'].max())
+# print(sal['OvertimePay'].max())
+
+# ** What is the job title of JOSEPH DRISCOLL ? Note: Use all caps, otherwise you may get an answer that doesn't match up (there is also a lowercase Joseph Driscoll). **
+
+# print(sal[sal['EmployeeName']=='JOSEPH DRISCOLL']['JobTitle'])
+
+# print(sal[sal['EmployeeName']== 'JOSEPH DRISCOLL']['TotalPayBenefits'])
+
+print(sal[sal['TotalPayBenefits']== sal['TotalPayBenefits'].min()]['EmployeeName'])
+
+print(sal.groupby('Year')['TotalPay'].mean())
