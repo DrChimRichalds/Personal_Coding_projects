@@ -20,6 +20,14 @@ sal.info()
 
 # print(sal[sal['EmployeeName']== 'JOSEPH DRISCOLL']['TotalPayBenefits'])
 
-print(sal[sal['TotalPayBenefits']== sal['TotalPayBenefits'].min()]['EmployeeName'])
+# print(sal[sal['TotalPayBenefits']== sal['TotalPayBenefits'].min()]['EmployeeName'])
 
-print(sal.groupby('Year')['TotalPay'].mean())
+# print(sal.groupby('Year')['TotalPay'].mean())
+
+# print(sal['JobTitle'].nunique())
+
+# print(sal['JobTitle'].value_counts().head())
+
+#.count()
+
+print(sum(sal[sal['Year']==2013]['JobTitle'].value_counts()==1))
