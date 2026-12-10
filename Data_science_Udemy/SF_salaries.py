@@ -33,3 +33,8 @@ sal.info()
 # print(sum(sal[sal['Year']==2013]['JobTitle'].value_counts()==1))
 
 print(sum(sal[sal['JobTitle'].str.contains('Chief',case=False, na=False)]['JobTitle'].value_counts()))
+
+sal['title length'] = sal['JobTitle'].apply(len)
+# sal['Salary length'] = sal['TotalPay'].apply(len)
+
+print(sal[['title length','TotalPayBenefits']].corr())
