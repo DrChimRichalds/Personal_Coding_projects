@@ -17,7 +17,7 @@ C05,urban
 C06,rural
 """))
 
-print(coverage.info())
+#print(coverage.info())
 
 #Clean coverage_raw into a numeric coverage_pct column. Preserve the zero and keep the original text.
 
@@ -31,7 +31,15 @@ coverage['coverage_cleaned'] = pd.to_numeric(coverage['coverage_cleaned'], error
 #Join the county classifications onto coverage. Keep every coverage row and identify IDs with no match in counties.
 coverage_counties = pd.merge(coverage, counties, on = 'county_id', how = 'left')
 
-print(coverage_counties)
+#print(coverage_counties)
 
 #For rural and urban counties, report total rows, reported estimates, and mean reported coverage. Use only rows with a known county type in this summary.
+
+rural_counties = coverage_counties[coverage_counties['county_type']=='rural']
+print(f'number of rural coutnies {rural_counties.count}')
+print(f'The mean for rural counties {rural_counties['coverage_cleaned'].mean()}')
+
+print(f'The mean for urban counties {coverage_counties[coverage_counties['county_type']=='urban']['coverage_cleaned'].mean()}')
+
+print(f'The count for urban counties {coverage_counties[coverage_counties['county_type']=='urban']['coverage_cleaned'].count()}')
 
